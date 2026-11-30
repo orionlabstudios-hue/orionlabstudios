@@ -1,10 +1,14 @@
 # app-ads.txt for Orion Lab Studios - PLACEHOLDER, NOT LIVE.
 #
-# Google AdMob reads this file from the root of the developer website listed in
-# the store listing. Once King and Pep open the AdMob account, AdMob shows the
-# exact line to paste here; it has this shape:
+# TODO (before any game shows ads): add the real seller lines. Until they are
+# here, this file deliberately lists no seller.
 #
-#   google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#  Google AdMob (every game that shows AdMob ads; Spell Shore shows none).
+#  Once the AdMob account exists, AdMob shows the exact line to paste here.
+#  It has this shape:
 #
-# Replace the publisher id with the real one and remove the leading "# " from
-# that line. Until then this file lists no seller on purpose.
+#       google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# Replace the X's with the real publisher id and remove the leading "# " from
+# that line. If another ad network is ever added, paste its lines too. Ad networks read this file from the root of the developer
+# website named in each store listing: https://orionlabstudio.com/app-ads.txt

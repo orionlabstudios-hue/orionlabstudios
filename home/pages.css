@@ -57,10 +57,9 @@
 .doc ol.steps li{counter-increment:s;padding-left:46px;position:relative;margin:0 0 14px}
 .doc ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gold)}
 
-/* ---------- DRAFT MARK: text a lawyer must check before it goes live. Remove the mark when it is approved. ---------- */
-.lawyer{border:1px dashed #e0876a;border-radius:14px;padding:18px 20px 4px;margin:0 0 24px;background:rgba(224,135,106,.06)}
-.lawyer::before{content:"LAWYER TO CHECK";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:#e0876a;margin-bottom:10px}
-.doc h2 + .lawyer{margin-top:0}
+/* ---------- .rv: an invisible marker around legal text kept on a list for a later review by a lawyer.
+   It changes nothing on screen (King, 30 Nov: no visible review boxes). ---------- */
+.rv{display:contents}
 
 /* ---------- the game page ---------- */
 .gamehero{padding-block:clamp(72px,14vh,150px) clamp(40px,8vh,80px);text-align:center}
