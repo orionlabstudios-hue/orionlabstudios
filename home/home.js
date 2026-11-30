@@ -1,8 +1,8 @@
 (function(){
   /* ---------- SETTING: the place name on the live clock line at the end of the sky ----------
-     A placeholder until Pep picks the final name. Change it here only: the page fills the line from it.
+     Pep's choice (30 Nov 2026). Change it here only: the page fills the line from it.
      The time itself is always Puerto Rico time (America/Puerto_Rico). */
-  const PLACE = 'Bermuda Triangle';
+  const PLACE = 'Wardenclyffe Tower';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = getComputedStyle(document.documentElement);
