@@ -19,17 +19,7 @@ def game(slug, name, desc, pages):
         out.append(dict(key=key, path=path, href=href, title=title, desc=d if key != 'index' else desc, label=lab))
     return dict(nav=name + ' pages', pages=out)
 
-SECTIONS = {
-    'spellshore': game('spellshore', 'Spell Shore',
-        'Spell. Fish. Build. Defend. A cozy island adventure where kids learn spelling while they play. No chat, no accounts, and no tracking by us.', [
-        ('index', '', '', 'Spell Shore'),
-        ('parents', 'For parents', 'What your child will find in Spell Shore, and what stays private.', 'For parents'),
-        ('support', 'Support', 'Help, questions and contact for Spell Shore.', 'Support'),
-        ('privacy', 'Privacy policy', 'Spell Shore collects nothing and sends nothing: no ads, no crash reports, no analytics. What it stores on the device, Spell Shore Plus, and how to erase it.', 'Privacy'),
-        ('terms', 'Terms of use', 'The terms for playing Spell Shore.', 'Terms'),
-        ('delete-data', 'Delete data', 'How to erase Spell Shore data.', 'Delete data'),
-    ]),
-}
+SECTIONS = {}
 
 def add_game(slug, name, desc, privacy_desc):
     SECTIONS[slug] = game(slug, name, desc, [
@@ -64,7 +54,7 @@ def build(site, name, sec):
         if pg.get('nonav'):
             navhtml = ''
         else:
-            nav = ''.join('<a href="%s"%s>%s</a>' % (q['href'], ' aria-current="page"' if q is pg else '', q['label']) for q in sec['pages'])
+            nav = ''.join('<a href="%s"%s>%s</a>' % (q['href'], ' aria-current="page"' if q is pg else '', q['label']) for q in sec['pages'] if not q.get('hidden'))
             navhtml = '\n<nav aria-label="%s">%s</nav>' % (sec['nav'], nav)
         if '@@HERO@@' in body:
             hero, doc = body.split('@@DOC@@')
