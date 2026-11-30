@@ -1,0 +1,90 @@
+/* Content pages (game pages, policies, support) in the look of the new homepage. Load after /home/home.css,
+   which holds the fonts, the colours (--void, --ivory, --gold ...) and the .wrap / .close footer styles. */
+
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:16px;top:12px;z-index:10;background:var(--void);padding:8px 12px;border:1px solid var(--gold)}
+
+/* ---------- the top line: studio mark, then the game's own pages ---------- */
+.top{border-bottom:1px solid rgba(110,90,53,.45)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:18px}
+.top .home{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;color:var(--ivory)}
+.top .home:hover{color:var(--gold)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.top nav a{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--ivory-dim);padding:4px 0;border-bottom:1px solid transparent}
+.top nav a:hover{color:var(--gold)}
+.top nav a[aria-current="page"]{color:var(--gold);border-bottom-color:var(--gold-dim)}
+
+/* ---------- a document page ---------- */
+.doc{padding-block:clamp(56px,10vh,110px) 0}
+.doc .wrap{max-width:760px}
+.doc .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.doc h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,8vw,84px);line-height:1;margin:18px 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.doc .meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ivory-dim);margin:0 0 40px}
+.doc .lede{font-family:var(--display);font-style:italic;font-size:clamp(22px,2.8vw,28px);line-height:1.3;margin:0 0 36px;text-wrap:balance}
+.doc h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,36px);line-height:1.15;margin:64px 0 16px;padding-top:28px;border-top:1px solid rgba(110,90,53,.45)}
+.doc h3{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:36px 0 10px}
+.doc p,.doc li{color:#d9d3c4}
+.doc p{margin:0 0 16px}
+.doc ul,.doc ol{margin:0 0 20px;padding-left:1.2em}
+.doc li{margin:0 0 8px}
+.doc li::marker{color:var(--gold-dim)}
+.doc b,.doc strong{font-weight:400;color:var(--ivory)}
+.doc a{color:var(--ivory);text-decoration:none;border-bottom:1px solid var(--gold-dim);transition:color .3s,border-color .3s}
+.doc a:hover{color:var(--gold);border-color:var(--gold)}
+.doc .short{border:1px solid rgba(110,90,53,.6);border-radius:18px;padding:22px 24px 6px;margin:0 0 8px;background:rgba(201,164,92,.03)}
+.doc .short h2{margin:0 0 12px;padding:0;border:0;font-size:clamp(24px,3vw,28px)}
+
+/* tables: scroll inside their own box on a phone, never the page */
+.doc .table{overflow-x:auto;margin:0 0 24px;border:1px solid rgba(110,90,53,.45);border-radius:14px}
+.doc table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid rgba(110,90,53,.3)}
+.doc tr:last-child td{border-bottom:0}
+.doc thead th{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.doc td{color:#d9d3c4}
+
+/* questions and answers */
+.doc details{border-bottom:1px solid rgba(110,90,53,.45);padding:4px 0}
+.doc details:first-of-type{border-top:1px solid rgba(110,90,53,.45)}
+.doc summary{cursor:pointer;list-style:none;font-family:var(--display);font-size:clamp(21px,2.6vw,25px);line-height:1.25;padding:14px 32px 14px 0;position:relative}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:"+";position:absolute;right:4px;top:12px;font-family:var(--mono);font-size:16px;color:var(--gold)}
+.doc details[open] summary::after{content:"\2013"}
+.doc details > :not(summary){margin-top:0}
+.doc details > p:last-child{margin-bottom:18px}
+
+/* steps */
+.doc ol.steps{list-style:none;padding:0;counter-reset:s}
+.doc ol.steps li{counter-increment:s;padding-left:46px;position:relative;margin:0 0 14px}
+.doc ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gold)}
+
+/* ---------- DRAFT MARK: text a lawyer must check before it goes live. Remove the mark when it is approved. ---------- */
+.lawyer{border:1px dashed #e0876a;border-radius:14px;padding:18px 20px 4px;margin:0 0 24px;background:rgba(224,135,106,.06)}
+.lawyer::before{content:"LAWYER TO CHECK";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:#e0876a;margin-bottom:10px}
+.doc h2 + .lawyer{margin-top:0}
+
+/* ---------- the game page ---------- */
+.gamehero{padding-block:clamp(72px,14vh,150px) clamp(40px,8vh,80px);text-align:center}
+.gamehero .label{margin:0}
+.gamehero .name{margin:18px 0 22px}
+.gamehero .stores{justify-content:center}
+.gamehero .row2{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center;margin-top:30px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.gamehero .row2 a{color:var(--ivory-dim);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:3px}
+.gamehero .row2 a:hover{color:var(--gold)}
+.gamedoc{padding-top:0}
+.doc h2.first{margin-top:14px;padding-top:0;border-top:0}
+.feats{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 28px}
+.feats li{padding:22px 0;border-top:1px solid rgba(110,90,53,.45);margin:0}
+.feats .n{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+.feats b{display:block;font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15;margin-bottom:6px;color:var(--ivory)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--gold-dim);border-radius:999px;padding:8px 14px;margin:0;color:var(--ivory)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 20px;padding:0;list-style:none}
+.price li{border:1px solid rgba(110,90,53,.6);border-radius:16px;padding:16px 18px;margin:0;text-align:center}
+.price b{display:block;font-family:var(--display);font-weight:500;font-size:30px;line-height:1.1;color:var(--ivory)}
+.price span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-dim)}
+
+/* the footer is the homepage's .close, smaller */
+.close.small{padding-block:clamp(80px,14vh,140px) 56px}
+.close.small .fine{margin-top:40px}
+
+@media (prefers-reduced-motion:reduce){ .doc a{transition:none} }
