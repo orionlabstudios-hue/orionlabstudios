@@ -1,172 +1,105 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IxDmYY+zEi8Hnr8gnpay0q8qVLKRUopl33Ewc1H17rw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orion Lab Studios</title>
-<meta name="description" content="Independent game studio. Makers of Cloud Chase, Spell Shore and Shaft Bound.">
-<meta name="theme-color" content="#05060A">
+<meta name="description" content="Orion Lab Studios. Look closer. Games with something underneath.">
+<meta name="theme-color" content="#07080d">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://orionlabstudio.com/">
 <meta property="og:title" content="Orion Lab Studios">
-<meta property="og:description" content="Independent game studio. Makers of Cloud Chase, Spell Shore and Shaft Bound.">
+<meta property="og:description" content="Look closer. Games with something underneath.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://orionlabstudio.com/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060A'/%3E%3Cg fill='%23FFF6E0'%3E%3Ccircle cx='20' cy='16' r='3.4'/%3E%3Ccircle cx='45' cy='19' r='2.6'/%3E%3Ccircle cx='27' cy='33' r='2'/%3E%3Ccircle cx='32' cy='32' r='2'/%3E%3Ccircle cx='37' cy='31' r='2'/%3E%3Ccircle cx='23' cy='50' r='2.4'/%3E%3Ccircle cx='46' cy='48' r='3.2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/Orbitron-Medium-latin.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/studio.css">
-<link rel="stylesheet" href="/astro/astro.css">
-<script>(function(d){d.classList.remove('no-js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.WebGLRenderingContext)d.classList.add('astro-on')}catch(e){}})(document.documentElement)</script>
+<link rel="preload" href="/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home/home.css">
+<script src="/home/home.js" defer></script>
 </head>
-<body class="astro" data-astro="home" data-sky="studio">
-<canvas id="sky" aria-hidden="true"></canvas>
-<canvas id="astro" aria-hidden="true"></canvas>
-<canvas id="astro-hud" aria-hidden="true"></canvas>
-<div id="astro-labels" aria-hidden="true"></div>
-<div class="astro-flash" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar" id="bar">
-  <div class="wrap">
-    <a class="mark" href="/" aria-label="Orion Lab Studios home"><svg viewBox="0 0 26 26" aria-hidden="true"><g stroke="rgba(241,236,226,.45)" stroke-width=".8" fill="none"><path d="M7 5 L11 12 L13 11.6 L15 11.2 L19 6 M11 12 L8 21 M15 11.2 L19.5 20"/></g><g fill="#FFF6E0"><circle cx="7" cy="5" r="1.7"/><circle cx="19" cy="6" r="1.3"/><circle cx="11" cy="12" r="1"/><circle cx="13" cy="11.6" r="1"/><circle cx="15" cy="11.2" r="1"/><circle cx="8" cy="21" r="1.2"/><circle cx="19.5" cy="20" r="1.6"/></g></svg><span>orion <i>lab<span class="full"> studios</span></i></span></a>
-    <nav aria-label="Games"><ul class="tabs"><li><a href="/" data-tab="home">Home</a></li><li><a href="#cloudchase" data-tab="cc">Cloud Chase</a></li><li><a href="#spellshore" data-tab="ss">Spell Shore</a></li><li><a href="#shaftbound" data-tab="sb">Shaft Bound</a></li><li><a href="#redlanding" data-tab="rl">Red Landing</a></li><li><a href="#contact" data-tab="contact">Contact</a></li></ul></nav>
-  </div>
-</header>
-<main id="main">
-<div class="track" data-track>
-  <section class="stop" data-stop="hero" data-win="-1,-0.5,0.45,0.85" aria-label="Orion Lab Studios">
-    <div class="wrap"><div class="card">
-      <span class="kick">Independent game studio</span>
-      <h1>orion<em>lab studios</em></h1>
-      <p class="lede">We make small games with big skies: story, atmosphere and a road worth running.</p>
-      <div class="row">
-        <a class="btn solid" href="#cloudchase" data-tab-link="cc">See our worlds <span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="btn" href="#contact">Say hello</a>
-      </div>
-      <span class="hint" aria-hidden="true">Scroll to take the instrument apart</span>
-    </div></div>
-  </section>
-
-  <section class="stop" data-stop="parts" data-win="1.15,1.5,2.7,3.0" aria-label="The Orion Astrolabe">
-    <div class="wrap"><div class="card">
-      <span class="kick">The Orion Astrolabe &middot; exploded view</span>
-      <h2>Nine parts. <em>One sky.</em></h2>
-      <p class="small">Every star on the base plate is a real star, in its real place.</p>
-    </div></div>
-  </section>
-
-  <section class="stop" id="studio" data-stop="orion" data-win="3.45,3.75,4.65,4.95">
-    <div class="wrap"><div class="card">
-      <span class="kick">The studio</span>
-      <h2>Three stars,<br><em>one straight line.</em></h2>
-      <p class="d">Orion's Belt rises almost exactly due east and sets due west, and for thousands of years travelers have used its three stars, Alnitak, Alnilam and Mintaka, to find their way. That is the studio we want to be: easy to find, steady, and honest about where we're headed. Every game we make should be something you can trust to lead you somewhere good.</p>
-    </div></div>
-  </section>
-
-  <span id="games" class="anchor" aria-hidden="true"></span>
-  <article class="stop game" id="cloudchase" data-stop="cc" data-win="6.25,6.55,7.3,7.6" aria-labelledby="w-cloudchase">
-    <div class="wrap"><div class="card">
-      <span class="num">Ring I &middot; 01 / 04</span>
-      <h2 id="w-cloudchase">Cloud Chase</h2>
-      <p class="tag">An adventure above the clouds.</p>
-      <p class="d">A story runner set on an impossible road above a drowned world. One girl, and a sky that remembers.</p>
-      <div class="meta"><span class="chip">Story runner</span><span class="chip">iPhone</span><span class="chip">Android</span><span class="chip">Coming soon</span></div>
-      <div class="row"><a class="btn solid" href="/cloudchase/" data-dive="cc">Visit Cloud Chase <span class="ar" aria-hidden="true">&rarr;</span></a></div>
-    </div></div>
-  </article>
-
-  <article class="stop game" id="spellshore" data-stop="ss" data-win="8.0,8.3,9.0,9.3" aria-labelledby="w-spellshore">
-    <div class="wrap"><div class="card">
-      <span class="num">Ring II &middot; 02 / 04</span>
-      <h2 id="w-spellshore">Spell Shore</h2>
-      <p class="tag">Spell. Fish. Build. Defend.</p>
-      <p class="d">A cozy island adventure for kids: spell the picture to catch fish, grow your island, and keep the pirates off the beach at night.</p>
-      <div class="meta"><span class="chip">Spelling adventure for kids</span><span class="chip">iPhone</span><span class="chip">Android</span><span class="chip">Coming soon</span></div>
-      <div class="row"><a class="btn solid" href="/spellshore/" data-dive="ss">Visit Spell Shore <span class="ar" aria-hidden="true">&rarr;</span></a></div>
-    </div></div>
-  </article>
-
-  <article class="stop game" id="shaftbound" data-stop="sb" data-win="9.7,10.0,10.7,11.0" aria-labelledby="w-shaftbound">
-    <div class="wrap"><div class="card">
-      <span class="num">Ring III &middot; 03 / 04</span>
-      <h2 id="w-shaftbound">Shaft Bound</h2>
-      <p class="tag">Dig. Defend. Go deeper.</p>
-      <p class="d">A mining adventure for everyone: dig your own tunnels, defend them from what lives below, and build an underground empire.</p>
-      <div class="meta"><span class="chip">Mining adventure</span><span class="chip">iPhone</span><span class="chip">Android</span><span class="chip">Coming soon</span></div>
-      <div class="row"><a class="btn solid" href="/shaftbound/" data-dive="sb">Visit Shaft Bound <span class="ar" aria-hidden="true">&rarr;</span></a></div>
-    </div></div>
-  </article>
-
-  <article class="stop game" id="redlanding" data-stop="rl" data-win="11.4,11.7,12.4,12.7" aria-labelledby="w-redlanding">
-    <div class="wrap"><div class="card">
-      <span class="num">Ring IV &middot; 04 / 04</span>
-      <h2 id="w-redlanding">Red Landing</h2>
-      <p class="tag">She walked into the dark. You're going after her.</p>
-      <p class="d">Your plane goes down in a valley that isn't on any map. You wake beside the wreck with a stranger kneeling over you and your daughter's bracelet in your hand. Eva is gone, and her small footprints lead into the trees. Build a camp, keep the fire alive and survive the nights under a huge red moon that shouldn't be there. Then follow her trail, because the only thing more frightening than this forest is not knowing where she is.</p>
-      <div class="meta"><span class="chip">Survival horror</span><span class="chip">iPhone</span><span class="chip">Android</span><span class="chip">Coming soon</span></div>
-      <p class="note"><b>Paid game: $2.99 in the US, prices vary by country.</b><span class="age"> For teens and up (13+): horror themes and sudden scares.</span></p>
-      <div class="row"><a class="btn solid" href="/redlanding/" data-dive="rl">Visit Red Landing <span class="ar" aria-hidden="true">&rarr;</span></a></div>
-    </div></div>
-  </article>
-
-  <section class="stop" data-stop="close" data-win="13.45,13.75,14.4,14.8" aria-label="Four worlds">
-    <div class="wrap"><div class="card">
-      <h2>Four worlds, <em>one sky.</em></h2>
-    </div></div>
-  </section>
-</div>
-
-<div class="after">
-<section class="s" id="promise">
-  <div class="wrap">
-    <div class="promise">
-      <p class="eyebrow">Our promise to players and parents</p>
-      <h3>Play should be safe. Here is what we hold ourselves to.</h3>
-      <ul class="plist">
-        <li><span><b>We never sell your data.</b> Not to advertisers, not to anyone.</span></li>
-        <li><span><b>No personalized ads.</b> The ads in our games don't build a profile of you.</span></li>
-        <li><span><b>Clear prices.</b> Every purchase says exactly what you get before you pay.</span></li>
-        <li><span><b>Your data, your call.</b> Every game has a page to delete your data, and we answer within 30 days.</span></li>
-        <li><span><b>Plain-language policies.</b> Each game has its own privacy policy and terms, linked below.</span></li>
-      </ul>
+<body>
+<h1 class="sr-only">Orion Lab Studios</h1>
+<main>
+<section class="hero" aria-label="Orion Lab Studios">
+  <div class="pin">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="cap mark" id="mark">
+      <div class="word">Orion Lab Studios</div>
+      <div class="hint">Scroll to look closer</div>
     </div>
+    <p class="cap line" id="l1">Look <em>closer.</em></p>
+    <p class="cap line" id="l2">Games with something <em>underneath.</em></p>
+    <div class="cap endmark" id="endmark">Orion Lab Studios</div>
+    <div class="cap coords" id="coords"><!-- the place and the Puerto Rico date and time: filled by /home/home.js (setting PLACE at its top) --></div>
   </div>
 </section>
 
-<section class="s contact" id="contact" style="padding-top:0">
-  <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h2 class="head" style="display:block;margin-bottom:24px"><span style="font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.95">Say <em style="color:var(--muted)">hello.</em></span></h2>
-    <a class="big" href="mailto:support@orionlabstudio.com">support@orionlabstudio.com</a>
+<section class="game" id="spell-shore">
+  <div class="wrap row">
+    <div>
+      <div class="label">Ages 6 to 8 · iPhone, iPad &amp; Android</div>
+      <h2 class="name">Spell Shore</h2>
+      <p class="say">Spell the words. Save the island.</p>
+      <p class="sub">No chat. No accounts. No pressure.</p>
+      <div class="stores"><span class="store">App Store</span><span class="store">Google Play</span><span class="soon">Coming soon</span></div>
+    </div>
+    <figure class="device" style="margin:0"><canvas data-emblem="spell" role="img" aria-label="Spell Shore preview"></canvas><figcaption>Gameplay clip goes here</figcaption></figure>
   </div>
 </section>
-</div>
+<div class="rule"></div>
+
+<section class="game" id="chunkle">
+  <div class="wrap row">
+    <div>
+      <div class="label">Word game</div>
+      <h2 class="name">Chunkle</h2>
+      <p class="say">Find the words hiding in plain sight.</p>
+      <p class="sub">No timer. Nothing to lose.</p>
+      <div class="stores"><span class="store">App Store</span><span class="store">Google Play</span><span class="soon">Coming soon</span></div>
+    </div>
+    <figure class="device" style="margin:0"><canvas data-emblem="chunkle" role="img" aria-label="Chunkle preview"></canvas><figcaption>Gameplay clip goes here</figcaption></figure>
+  </div>
+</section>
+<div class="rule"></div>
+
+<section class="game" id="doku-duel">
+  <div class="wrap row">
+    <div>
+      <div class="label">Sudoku · one on one</div>
+      <h2 class="name">Doku Duel</h2>
+      <p class="say">Sudoku, head to head.</p>
+      <p class="sub">Skill decides every duel.</p>
+      <div class="stores"><span class="store">App Store</span><span class="store">Google Play</span><span class="soon">Coming soon</span></div>
+    </div>
+    <figure class="device" style="margin:0"><canvas data-emblem="doku" role="img" aria-label="Doku Duel preview"></canvas><figcaption>Gameplay clip goes here</figcaption></figure>
+  </div>
+</section>
+<div class="rule"></div>
+
+<section class="game" id="swarm-frenzy">
+  <div class="wrap row">
+    <div>
+      <div class="label">Space shooter · name not final</div>
+      <h2 class="name">Swarm Frenzy</h2>
+      <p class="say">Steal the swarm.</p>
+      <p class="sub">Then turn it on them.</p>
+      <div class="stores"><span class="store">App Store</span><span class="store">Google Play</span><span class="soon">Coming soon</span></div>
+    </div>
+    <figure class="device" style="margin:0"><canvas data-emblem="swarm" role="img" aria-label="Swarm Frenzy preview"></canvas><figcaption>Gameplay clip goes here</figcaption></figure>
+  </div>
+</section>
 </main>
-<footer class="f">
+
+<footer class="close">
   <div class="wrap">
-    <div class="fgrid">
-      <div class="about">
-        <a class="mark" href="/"><svg viewBox="0 0 26 26" aria-hidden="true"><g stroke="rgba(241,236,226,.45)" stroke-width=".8" fill="none"><path d="M7 5 L11 12 L13 11.6 L15 11.2 L19 6 M11 12 L8 21 M15 11.2 L19.5 20"/></g><g fill="#FFF6E0"><circle cx="7" cy="5" r="1.7"/><circle cx="19" cy="6" r="1.3"/><circle cx="11" cy="12" r="1"/><circle cx="13" cy="11.6" r="1"/><circle cx="15" cy="11.2" r="1"/><circle cx="8" cy="21" r="1.2"/><circle cx="19.5" cy="20" r="1.6"/></g></svg><span>orion <i>lab studios</i></span></a>
-        <p>An independent game studio. Small games, big skies.</p>
-        <p><a href="mailto:support@orionlabstudio.com">support@orionlabstudio.com</a></p>
-      </div>
-      <div><h4>Cloud Chase</h4><ul><li><a href="/cloudchase/">Cloud Chase</a></li><li><a href="/cloudchase/privacy/">Privacy policy</a></li><li><a href="/cloudchase/terms/">Terms of use</a></li><li><a href="/cloudchase/support/">Support</a></li><li><a href="/cloudchase/delete-data/">Delete your data</a></li></ul></div><div><h4>Spell Shore</h4><ul><li><a href="/spellshore/">Spell Shore</a></li><li><a href="/spellshore/privacy/">Privacy policy</a></li><li><a href="/spellshore/terms/">Terms of use</a></li><li><a href="/spellshore/support/">Support</a></li><li><a href="/spellshore/delete-data/">Delete your data</a></li><li><a href="/spellshore/parents/">For parents</a></li></ul></div><div><h4>Shaft Bound</h4><ul><li><a href="/shaftbound/">Shaft Bound</a></li><li><a href="/shaftbound/privacy/">Privacy policy</a></li><li><a href="/shaftbound/terms/">Terms of use</a></li><li><a href="/shaftbound/support/">Support</a></li><li><a href="/shaftbound/delete-data/">Delete your data</a></li><li><a href="/shaftbound/parents/">For parents</a></li></ul></div><div><h4>Red Landing</h4><ul><li><a href="/redlanding/">Red Landing</a></li><li><a href="/redlanding/privacy/">Privacy policy</a></li><li><a href="/redlanding/terms/">Terms of use</a></li><li><a href="/redlanding/support/">Support</a></li><li><a href="/redlanding/delete-data/">Delete your data</a></li></ul></div><div><h4>Studio legal</h4><ul><li><a href="/privacy/">Website privacy</a></li><li><a href="/terms/">Website terms</a></li><li><a href="/legal/">Legal notice</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="mailto:support@orionlabstudio.com">Contact</a></li></ul></div>
-    </div>
-    <div class="fine">
-      <p>© 2026 Orion Lab Studios LLC, a Wyoming limited liability company. All rights reserved. Cloud Chase, Spell Shore, Shaft Bound, Red Landing, Orion Lab Studios and their logos are trademarks of Orion Lab Studios LLC.
-      Apple, the Apple logo, iPhone, iPad and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and Android are trademarks of Google LLC. Instagram is a trademark of Meta Platforms, Inc. Use of these names does not imply endorsement.</p>
-      <p>This website sets no cookies and uses no analytics or trackers.</p>
-      <p>Star data: <a href="/legal/#star-data">HYG database</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></p>
-    </div>
+    <h2>Made by two people,<br>under <em>Orion.</em></h2>
+    <div class="mail"><a id="mail" href="mailto:support@orionlabstudio.com">support@orionlabstudio.com</a></div>
+    <div class="fine"><a href="/policies/#privacy">Privacy</a><a href="/policies/#terms">Terms</a><span>© 2026 Orion Lab Studios LLC</span></div>
   </div>
 </footer>
-<div class="dial" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="d0" cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="26"/><circle class="dial-arc" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="16"/><path d="M32 12 L32 52 M12 32 L52 32" opacity=".35"/><g class="dial-needle"><line x1="32" y1="36" x2="32" y2="9"/><circle cx="32" cy="9" r="2"/></g><circle class="hub" cx="32" cy="32" r="2.6"/></svg></div>
-<script src="/astro/stars.js" defer></script>
-<script src="/astro/bar.js" defer></script>
-<script src="/astro/sky.js" defer></script>
-<script src="/astro/trail.js" defer></script>
-<script src="/astro/astro.js" defer></script>
 </body>
 </html>
