@@ -3,7 +3,7 @@
 # TODO (before any game shows ads): add the real seller lines. Until they are
 # here, this file deliberately lists no seller.
 #
-#  Google AdMob (every game that shows AdMob ads; Spell Shore shows none).
+#  Google AdMob (every game that shows AdMob ads, Spell Shore included).
 #  Once the AdMob account exists, AdMob shows the exact line to paste here.
 #  It has this shape:
 #
