@@ -35,10 +35,7 @@ GAMES_FILE = os.path.join(HERE, 'games.py')
 if os.path.exists(GAMES_FILE):
     exec(open(GAMES_FILE, encoding='utf-8').read())
 
-SECTIONS['studio'] = dict(nav='Studio pages', pages=[
-    dict(key='refunds', path='refunds/index.html', href='/refunds/', title='Refund policy (draft) - Orion Lab Studios',
-         desc='Draft refund policy for Orion Lab Studios games. Not yet in effect.', label='Refund policy', noindex=True, nonav=True),
-])
+# The refund policy draft (studio section) lives on task/refunds-draft and is NOT built or published (King, 4 Dec 2026).
 
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060A'/%3E"
         "%3Cg fill='%23FFF6E0'%3E%3Ccircle cx='20' cy='16' r='3.4'/%3E%3Ccircle cx='45' cy='19' r='2.6'/%3E%3Ccircle cx='27' cy='33' r='2'/%3E"

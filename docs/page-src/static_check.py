@@ -43,4 +43,5 @@ for root, dirs, files in os.walk(site):
             if os.path.relpath(q, site) != os.path.join('refunds', 'index.html') and re.search(r'href=["\'][^"\']*/refunds', open(q, encoding='utf-8', errors='ignore').read()):
                 link.append(os.path.relpath(q, site))
 check(not link, '/refunds/ linked from no page' + (' - ' + ', '.join(link) if link else ''))
+check(not os.path.exists(os.path.join(site, "refunds")), "/refunds/ not published (draft kept on task/refunds-draft)")
 print('RESULT %d/%d' % (checks - fails, checks))
