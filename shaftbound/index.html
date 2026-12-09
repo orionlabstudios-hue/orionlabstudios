@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Df1/3txXsoTDbidh9oOVVeI9/r3FVdU6Xw/5AAx0CSE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-Df1/3txXsoTDbidh9oOVVeI9/r3FVdU6Xw/5AAx0CSE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shaft Bound</title>
@@ -292,5 +292,6 @@ footer a:hover{color:var(--text)}
 <script src="/astro/sky.js" defer></script>
 <script src="/astro/trail.js" defer></script>
 <script src="/astro/astro.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a74d7876b1cb437182ae5181635e8c87"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

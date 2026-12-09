@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cloud Chase - Privacy policy</title>
@@ -195,7 +195,7 @@ footer a:hover{color:var(--text)}
 <section class="doc-head"><div class="wrap" style="max-width:760px">
   <p class="eyebrow">Cloud Chase</p>
   <h1>Privacy policy</h1>
-  <p class="meta">Sep 30, 2026 &middot; Last updated 21 November 2026 &middot; Orion Lab Studios LLC</p>
+  <p class="meta">Sep 30, 2026 &middot; Last updated 9 December 2026 &middot; Orion Lab Studios LLC</p>
 </div></section>
 <section class="doc"><div class="wrap">
   <h2>The short version</h2>
@@ -254,7 +254,7 @@ footer a:hover{color:var(--text)}
   <ul>
     <li>Unity Technologies runs Cloud Duel and the world ranking for us: sign-in, friends, parties, race connections and the ranking's names and distances. It acts on our instructions (<a href="https://unity.com/legal/privacy-policy" rel="noopener">Unity privacy policy</a>).</li>
   </ul>
-  <p>Our website, including the public ranking file, is hosted by GitHub. Like any website host it sees the IP address of each device that loads a page or the file (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>). We receive nothing from those visits.</p>
+  <p>Our website, including the public ranking file, is hosted by GitHub. Like any website host it sees the IP address of each device that loads a page or the file (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>). We receive nothing when the game loads the file. Visits to the website's pages are counted anonymously, as our <a href="/privacy/">website privacy notice</a> explains.</p>
   <p>Names on the world ranking are public: other players, and anyone who reads the public ranking file, can see them with their distances.</p>
   <p>Every partner that handles data for us must protect it at least as well as this policy does, and use it only to provide its service to us.</p>
   <p>We do not sell personal data.</p>
@@ -296,5 +296,6 @@ footer a:hover{color:var(--text)}
 <script src="/astro/bar.js" defer></script>
 <script src="/astro/sky.js" defer></script>
 <script src="/astro/trail.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a74d7876b1cb437182ae5181635e8c87"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
