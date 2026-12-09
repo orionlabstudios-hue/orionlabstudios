@@ -44,6 +44,19 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 def esc(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
+# The games menu (King, 9 Dec 2026): Home and the four games, at the top of every page in this look.
+# Plain links, no script: a row on wider screens, a "Menu" button (<details>) on phones. Styles: /home/home.css.
+MENU = [('/', 'Home'), ('/spellshore/', 'Spell Shore'), ('/chunkle/', 'Chunkle'), ('/dokuduel/', 'Doku Duel'), ('/swarmfrenzy/', 'Swarm Frenzy')]
+
+def gmbar(cur_href, section=None, over=False):
+    links = ''
+    for h, label in MENU:
+        cur = ' aria-current="page"' if h == cur_href else (' aria-current="true"' if section and h == '/' + section + '/' else '')
+        links += '<a href="%s"%s>%s</a>' % (h, cur, label)
+    return ('<div class="gmbar%s"><div class="wrap">\n<nav class="gm" aria-label="Games">%s</nav>\n'
+            '<details class="gm-m"><summary>Menu</summary><nav aria-label="Games">%s</nav></details>\n</div></div>'
+            % (' over' if over else '', links, links))
+
 def build(site, name, sec):
     fragdir = os.path.join(FRAG, name)
     for pg in sec['pages']:
@@ -83,6 +96,7 @@ def build(site, name, sec):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{gmbar(pg['href'], name)}
 <header class="top"><div class="wrap">
 <a class="home" href="/">Orion Lab Studios</a>{navhtml}
 </div></header>

@@ -89,3 +89,30 @@ body{margin:0}
 /* the store buttons are not links until the stores are live: same look, no hover */
 span.store{cursor:default}
 span.store:hover{border-color:var(--gold-dim);color:var(--ivory)}
+
+/* ---------- navigation (King, 9 Dec 2026): the games menu on every page in this look, and links into each game ---------- */
+.gmbar{position:relative;z-index:10;border-bottom:1px solid rgba(110,90,53,.25)}
+.gmbar.over{position:absolute;top:0;left:0;right:0;border-bottom:0}
+.gmbar .wrap{display:flex;justify-content:flex-end;align-items:center;min-height:48px}
+.gm{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 24px}
+.gm a,.gm-m nav a{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ivory-dim);padding:12px 0 6px;border-bottom:1px solid transparent;transition:color .3s}
+.gm a:hover,.gm-m nav a:hover{color:var(--gold)}
+.gm a[aria-current],.gm-m nav a[aria-current]{color:var(--gold);border-bottom-color:var(--gold-dim)}
+.gm-m{display:none;position:relative;padding-block:8px}
+.gm-m summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory);border:1px solid var(--gold-dim);border-radius:999px;padding:0 18px;min-height:44px;display:flex;align-items:center}
+.gm-m summary::-webkit-details-marker{display:none}
+.gm-m summary::after{content:"";width:7px;height:7px;margin-left:12px;margin-top:-4px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}
+.gm-m[open] summary{border-color:var(--gold);color:var(--gold)}
+.gm-m[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.gm-m nav{position:absolute;right:0;top:calc(100% + 2px);z-index:20;display:flex;flex-direction:column;min-width:220px;background:var(--void-2);border:1px solid var(--gold-dim);border-radius:14px;padding:6px 20px;text-align:left}
+.gm-m nav a{font-size:11px;padding:13px 0;border-bottom:1px solid rgba(110,90,53,.3)}
+.gm-m nav a:last-child{border-bottom:0}
+.gm-m nav a[aria-current]{border-bottom-color:rgba(110,90,53,.3)}
+@media (max-width:760px){ .gm{display:none} .gm-m{display:block} }
+/* homepage: the game's name and its preview open the game's page, and a "See the game" button under the tagline */
+.game .name a{text-decoration:none;color:inherit;transition:color .3s}
+.game .name a:hover{color:var(--gold)}
+.devlink{display:block;width:100%;height:100%;border-radius:27px}
+.see{display:inline-block;margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--void);background:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:14px 24px;transition:background .3s,color .3s}
+.see:hover{background:transparent;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){ .gm a,.gm-m nav a,.game .name a,.see{transition:none} }

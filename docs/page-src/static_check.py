@@ -78,5 +78,32 @@ for p in sorted(allp):
             play_ok += 1
         else:
             play_bad.append(rel + ' ' + h)
-check(not play_bad, 'Google Play links carry utm_source=website and their game as utm_campaign (%d found)' % play_ok + (' - ' + '; '.join(play_bad) if play_bad else ''))
+# Navigation (King, 9 Dec 2026): Home and the four games on every page; the homepage opens each game.
+FOUR = ['/spellshore/', '/chunkle/', '/dokuduel/', '/swarmfrenzy/']
+MENU_HREFS = ['/'] + FOUR
+for p in sorted(allp):
+    rel = os.path.relpath(p, site).replace(os.sep, '/')
+    s = open(p, encoding='utf-8').read()
+    if 'class="bar" id="bar"' in s:
+        tabs = re.search(r'<ul class="tabs">(.*?)</ul>', s)
+        hs = re.findall(r'href="([^"]+)"', tabs.group(1)) if tabs else []
+        check(all(h in hs for h in MENU_HREFS), rel + ': top tab bar has Home and the four games (%s)' % ' '.join(hs))
+    else:
+        bars = re.findall(r'<div class="gmbar[^"]*"><div class="wrap">\n<nav class="gm" aria-label="Games">(.*?)</nav>\n<details class="gm-m"><summary>Menu</summary><nav aria-label="Games">(.*?)</nav></details>', s)
+        ok = len(bars) == 1 and bars[0][0] == bars[0][1] and re.findall(r'href="([^"]+)"', bars[0][0]) == MENU_HREFS
+        check(ok, rel + ': games menu once at the top (Home + the four games, and the same list behind the phone Menu button)')
+        if ok and rel.split('/')[0] in [g.strip('/') for g in FOUR]:
+            g = '/' + rel.split('/')[0] + '/'
+            cur = re.findall(r'<a href="([^"]+)" aria-current="(?:page|true)"', bars[0][0])
+            check(cur == [g], rel + ': the menu marks this game (%s)' % cur)
+home = open(os.path.join(site, 'index.html'), encoding='utf-8').read()
+for g, name in zip(FOUR, ['Spell Shore', 'Chunkle', 'Doku Duel', 'Swarm Frenzy']):
+    sec = home[home.index('<h2 class="name"><a href="%s">' % g) if ('<h2 class="name"><a href="%s">' % g) in home else 0:]
+    sec = sec[:sec.index('</section>')] if '</section>' in sec else ''
+    check(('<h2 class="name"><a href="%s">%s</a></h2>' % (g, name)) in sec, 'homepage ' + name + ': the name opens ' + g)
+    check(('<a class="see" href="%s">See the game</a>' % g) in sec and sec.index('class="see"') > sec.index('<p class="sub">'), 'homepage ' + name + ': "See the game" under the tagline opens ' + g)
+    check(re.search(r'<a class="devlink" href="%s"><canvas data-emblem="[a-z]+" role="img" aria-label="%s preview"></canvas></a>' % (re.escape(g), name), sec) is not None, 'homepage ' + name + ': the preview opens ' + g)
+check(home.count('class="see"') == 4 and home.count('See the game') == 4, 'homepage: exactly four "See the game" buttons')
+check('<footer class="close" id="contact">' in home, 'homepage: the footer is the #contact the old tab bar points to')
+check(not play_bad,'Google Play links carry utm_source=website and their game as utm_campaign (%d found)' % play_ok + (' - ' + '; '.join(play_bad) if play_bad else ''))
 print('RESULT %d/%d' % (checks - fails, checks))
