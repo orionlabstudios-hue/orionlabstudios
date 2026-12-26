@@ -29,8 +29,8 @@
 <div class="rv">
 <p>The first time the phone app starts, it asks every player, everywhere, before any play data or crash report is sent: "Help improve the game? Share play data and crash reports with the studio (through Google Firebase)?" If you tap <b>No thanks</b>, nothing is sent. If you tap <b>Yes</b>, the app uses two Google services as our service providers: Google Analytics for Firebase (play data) and Firebase Crashlytics (crash reports). You can change your answer any time with <b>Share play data</b> in Settings; turning it off stops both and resets the analytics data on your device.</p>
 <p><b>Play data</b> is a short list of game events: your first steps in the game (the intro, the first lines of the story, the first run); a run or an ADVENTURE level started or ended (score, time, sector, how it ended, which try it was, and how smoothly the game ran and how long it took to load); where on the screen and by what your last heart was lost, and your upgrades then; a boss fight (which boss, how long, how it ended); a level up (the cards shown and the one you picked); a Nova Blast (how charged it was); scrap earned and spent; a Jump Drive part was repaired; a mutation; a dimension flip; a sector was reached; how far you got when you left the app, and whether you came back after some days; the Supporter Pack was shown, a purchase was started or made; a reward video was offered or watched; a setting was changed. It also notes whether this app bought the Supporter Pack (yes or no). Google Analytics also records a few events of its own, such as the first time the app was opened, when a session starts, how long the app was used and a purchase made in the app. Each event comes with general facts such as the device model, operating system version, app version, country and language, and a random ID for the app's installation.</p>
-<p>Google copies the play data once a day into our own Google BigQuery database, where we count and compare it. Only the studio can open it.</p>
 <p><b>A crash report</b> holds what the app was doing when it crashed (a technical trace), which screen, level and picture quality were on, the device model, the operating system version and a random ID for the app's installation.</p>
+<p>Google also copies the play data and the crash reports once a day into our own Google BigQuery database, where we count and compare them. Both are deleted there after 60 days.</p>
 <p>We don't send your name or anything you type, and we don't use this data to identify you. It is not used with the advertising ID and not used for ads.</p>
 </div>
 
@@ -71,7 +71,9 @@
 <ul>
 <li>On your device: until you delete the app.</li>
 <li>Crash reports: Firebase Crashlytics deletes them, with their installation ID, after 90 days.</li>
-<li>Play data: Google Analytics keeps event data linked to the installation ID for at most 14 months, and so do we in our BigQuery database; reports made from it contain no installation ID.</li>
+<li>Play data: Google Analytics keeps event data linked to the installation ID for at most 14 months; reports made from it contain no installation ID.</li>
+<li>The copies of play data and crash reports in our BigQuery database: 60 days.</li>
+<li>Emails you send us: as long as we need them to help you and for our records. We delete them when you ask, unless a law makes us keep them.</li>
 <li>Ad data: Google keeps it for the periods in its own privacy policy.</li>
 </ul>
 </div>

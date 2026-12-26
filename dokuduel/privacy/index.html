@@ -66,7 +66,7 @@
 
 <h3>Play anyone</h3>
 <p>Here you are shown only by a name the game makes from two word lists (like "Swift Otter"); nobody can type anything a stranger sees. Other players see your game-made name, your world trophies and tier, your season badge and name frame if you have the Pass, and your moves during the match, never your player ID. When you search for a match, the game sends your player ID, your game-made name, the game's version and, if you have the Pass, a display flag for your badge, which the server passes to your rival and does not keep.</p>
-<p>Our server keeps a <b>game record</b> for your player ID so it can find you fair rivals: your game-made name, world trophies, the highest tier you reached, a hidden skill score (never shown to anyone), the number of games you played, won, lost and drew, the players you blocked, your last rival, the times you left a match in the last hour, and the date you last played. It also notes which two players met in a match, and when, so that a report or block works after the match.</p>
+<p>Our server keeps a <b>game record</b> for your player ID so it can find you fair rivals: your game-made name, world trophies, the highest tier you reached, a hidden skill score (never shown to anyone), the number of games you played, won, lost and drew, the players you blocked, your last rival, the times you left a match in the last hour, how your last match ended (so that a phone that lost its connection shows the right result), and the date you last played. It also notes which two players met in a match, and when, so that a report or block works after the match.</p>
 
 <h3>Play a friend and Friends</h3>
 <p>Play a friend starts a live duel with an invite code you share. While it runs, the game sends the nickname you type (please use a nickname, not your real name; rude nicknames are blocked), the invite code, a random number that lets a dropped phone rejoin, your player ID (only so the server can work out your friend code), and your moves. At the end of a round the other player sees your nickname and friend code, so you can add each other.</p>
@@ -93,9 +93,10 @@
 
 <h2 id="statistics">Play statistics (phone app)</h2>
 <div class="rv">
-<p>The phone app uses Google Analytics for Firebase to tell us how the game is played: which modes and levels you start and finish, how long you play, wins, losses and games you quit, Daily streaks, the steps of the first guide, days away from the game, your world tier, your last three results, hints, the use of Friends, Report and Block (never who), when the Pass screen opens, purchases and which plan you have, ads offered or shown, and the settings and language you choose. Firebase adds a random ID for the installation, first opens and sessions, the app version, the phone model and system version, and your approximate country or region, worked out from your internet address.</p>
+<p>The phone app uses Google Analytics for Firebase to tell us how the game is played: which modes and levels you start and finish, which try it is, how long you play, wins, losses, draws and games you quit or leave in the background, mistakes, hints and which solving step they showed, Peeks, second chances, stars, boxes won and lost, and who moved first; Daily puzzles (which day, and whether from the archive) and Daily streaks; whether the opening film was watched, what Google's consent tool answered, and the steps of the first guide; how long ago you installed the game and coming back after days away; your world tier and trophies and how they change, your Solo level and your last three results; searches for a match, how long you waited, whether the rival was a person or the computer and how close in skill, lost connections and rematches; the use of Friends, Report (cheating or stalling) and Block (never who); how far a visit went (how long, how many boards, the last screen); that the Pass screen was opened, and from where, purchases started, finished or stopped, Restore purchases, whether you have the Pass and which plan; ads offered or watched; and the settings and language you choose. Firebase adds a random ID for the installation, first opens and sessions, the app version, the phone model and system version, and your approximate country or region, worked out from your internet address.</p>
 <p>It never holds your name, nickname, game-made name, player ID, friend codes, invite codes, anything you type, your exact location or your advertising ID.</p>
 <p>In the EEA, the UK and Switzerland, and anywhere else the law asks for it, nothing is sent until you agree. Elsewhere it is on from the start. We keep it for 14 months.</p>
+<p>Google also copies the play statistics and the crash reports once a day into our own Google BigQuery database, where we count and compare them. Both are deleted there after 60 days.</p>
 </div>
 
 <h2 id="ads">Ads (Google AdMob)</h2>
@@ -134,6 +135,8 @@
 <li>The moves and board of a match, Play a friend duels, Friends and Challenges: only in the server's memory while they are played.</li>
 <li>Crash reports: Firebase Crashlytics deletes them, with their installation ID, after 90 days.</li>
 <li>Play statistics: 14 months.</li>
+<li>The copies of play statistics and crash reports in our BigQuery database: 60 days.</li>
+<li>Emails you send us: as long as we need them to help you and for our records. We delete them when you ask, unless a law makes us keep them.</li>
 <li>Ad data: Google keeps it for the periods in its own privacy policy.</li>
 </ul>
 </div>
@@ -146,7 +149,7 @@
 <h2 id="rights">Your choices and rights</h2>
 <div class="rv">
 <ul>
-<li><b>Delete your online record:</b> email <a href="mailto:support@orionlabstudio.com">support@orionlabstudio.com</a> with the player ID from Settings ("Your player ID", Copy). We delete the record for that ID, with its block list and the reports it made. See <a href="/dokuduel/delete-data/">Delete data</a>.</li>
+<li><b>Delete your online record:</b> you can delete your Play anyone record yourself in the game: Settings, <b>Delete my online record</b>. Or email <a href="mailto:support@orionlabstudio.com">support@orionlabstudio.com</a> with the player ID from Settings ("Your player ID", Copy). We delete the record for that ID, with its block list and the reports it made. For up to two days we keep a scrambled form of a deleted ID, so that a match still being played does not bring the record back. See <a href="/dokuduel/delete-data/">Delete data</a>.</li>
 <li><b>Delete what is on your device:</b> Reset everything in Settings, or delete the app.</li>
 <li><b>Stop crash reports and play statistics:</b> turn off Share crash reports and play statistics in Settings.</li>
 <li><b>Ask us:</b> you can ask for access to, or correction or deletion of, information about you, and object to how we use it (including crash reports). Email us; if you send your player ID, we can find your record.</li>

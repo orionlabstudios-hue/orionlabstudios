@@ -68,7 +68,7 @@
 <p>You can switch both off at any time in Settings: <b>Send play and crash data</b>. (The row is there wherever they could be sent.)</p>
 <p><b>A crash report</b> holds what the app was doing when it crashed (a technical trace), the device model, the operating system version and a random ID for the app's installation. It also names the kind of board and its level, the screen, the living theme and whether motion is reduced, and it can hold the last play events before the crash.</p>
 <p><b>Play data</b> tells us: whether the opening film was watched; what Google's consent tool answered; how many days ago you first played; the steps of the first guide; each board that is started, finished, left or interrupted (its kind, level or date, time taken, which try it is, hints used, wrong tries, words found, stars, Clean Sheet); your Daily streak and when it ends; coming back after days away; how far a visit went (how long, how many boards, the last screen); that the Chunkle Plus screen was opened, and from where; a purchase started, completed or stopped (which product); Restore purchases; an ad offered or watched (full-screen or video); a setting changed (which one, and to what); a color theme or living theme tried or chosen. With it go a few labels: Plus on or off and which plan, first or repeat buyer, the themes you use, and your range of levels. Google Analytics also records a few events of its own, such as the first time the app was opened, when a session starts and how long the app was used, and may record in-app purchases (product, price and currency). Each event comes with general facts such as the device model, operating system version, app version, language and your rough area (country, region and city, worked out from your IP address), and a random ID for the app's installation.</p>
-<p>Google also copies the play data and the crash reports once a day into our own Google BigQuery database, where we count and compare them. The play data is deleted there after at most 14 months, the crash reports after at most 90 days.</p>
+<p>Google also copies the play data and the crash reports once a day into our own Google BigQuery database, where we count and compare them. Both are deleted there after 60 days.</p>
 <p>We do not send your name, the player names you add, the words you play or anything you type, and we do not use this data to identify you. This data is not used with the advertising ID and is not used for ads.</p>
 </div>
 
@@ -116,7 +116,8 @@
 <li>On your device: until you use Reset everything or delete the app. This includes a short list kept for the play data, such as which Daily boards were tried and the first and last day you played. If you switched Send play and crash data off, Reset everything keeps that choice.</li>
 <li>Crash reports: Firebase Crashlytics deletes them, with their installation ID, after 90 days.</li>
 <li>Play data: Google Analytics keeps event data linked to the installation ID for at most 14 months; reports made from it contain no installation ID.</li>
-<li>The copies in our BigQuery database: play data at most 14 months, crash reports at most 90 days.</li>
+<li>The copies of play data and crash reports in our BigQuery database: 60 days.</li>
+<li>Emails you send us: as long as we need them to help you and for our records. We delete them when you ask, unless a law makes us keep them.</li>
 <li>Ad data: Google keeps it for the periods in its own privacy policy.</li>
 </ul>
 </div>

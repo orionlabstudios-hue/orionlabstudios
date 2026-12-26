@@ -43,6 +43,7 @@
 <li>The free game shows ads from Google AdMob. Ads are personalised only if you say yes, and never in safe mode. Saying no never stops you playing. Spell Shore Plus has no ads.</li>
 <li>Crash reports go to Google's Firebase Crashlytics after you accept our terms, so we can fix errors. They hold no name. You can turn them off in Settings, and in safe mode the game sends none.</li>
 <li>Game stats go to Google Analytics for Firebase only if you turn them on. In safe mode the game sends none.</li>
+<li>If you have Spell Shore Plus, our purchase checker asks Apple or Google whether it is still active.</li>
 <li>We never sell your information.</li>
 </ul>
 </div>
@@ -55,7 +56,7 @@
 
 <h2 id="device">What is saved on your phone</h2>
 <div class="rv">
-<p>Spell Shore saves these on your phone or tablet: your game progress (your island, buildings, fish), your learning stats (words practised, letters missed, time played), your settings, whether you accepted our terms, whether safe mode is on and what turned it on, whether you share game stats, on iPhone and iPad whether you said no in Google's consent form, and whether Spell Shore Plus is on. We do not get this saved game. Only a few numbers from it, such as your level, go with crash reports and, if you turn them on, with game stats, as described below.</p>
+<p>Spell Shore saves these on your phone or tablet: your game progress (your island, buildings, fish), your learning stats (words practised, letters missed, time played), your settings, whether you accepted our terms, whether safe mode is on and what turned it on, whether you share game stats, whether you turned crash reports off, on iPhone and iPad whether you said no in Google's consent form, and whether Spell Shore Plus is on. We do not get this saved game. Only a few numbers from it, such as your level, go with crash reports and, if you turn them on, with game stats, as described below.</p>
 <p>"Start the game over" erases your progress and your game settings, so reward videos are offered again. It keeps your first answers, safe mode and your Plus note. If your phone backs up its apps to your Google or Apple account, that backup can include this saved data; it goes to your own account, not to us.</p>
 </div>
 
@@ -101,7 +102,7 @@
 
 <h2 id="crash">Crash reports (Firebase Crashlytics)</h2>
 <div class="rv">
-<p>To find and fix errors, Spell Shore sends crash reports to Firebase Crashlytics, a Google service we use as our service provider. A report waits on your phone. It is sent at a later start of the game, only after you have accepted our terms and only if safe mode is off. You can turn crash reports off in Settings, Privacy choices: then none is sent, and a report still waiting on your phone is deleted. In safe mode it is deleted too. A report holds:</p>
+<p>To find and fix errors, Spell Shore sends crash reports to Firebase Crashlytics, a Google service we use as our service provider. A report waits on your phone. It is sent at a later start of the game, only after you have accepted our terms and only if safe mode is off. You can turn crash reports off in Settings, Privacy choices: then no new report is sent, and reports still waiting on your phone are deleted, at the latest when the game starts the next time. One that is already on its way may still arrive. In safe mode the reports waiting on the phone are deleted too. A report holds:</p>
 <ul>
 <li>the error;</li>
 <li>the phone model and operating system;</li>
@@ -111,6 +112,7 @@
 <li>a random number for the app's installation.</li>
 </ul>
 <p>On Android this includes game errors that did not close the app; each is sent as up to 300 characters of error text, with the file and line where it happened. A report has no name or account, and nothing else from your saved game.</p>
+<p>Google also copies the crash reports once a day into our own Google BigQuery database, where we count and compare them. They are deleted there after 60 days.</p>
 </div>
 
 <h2 id="firebase">Game stats (Google Analytics for Firebase), only if you turn them on</h2>
@@ -128,6 +130,7 @@
 </ul>
 <p>Three labels go with them: whether you bought Plus (never, once, more than once), the game's language, and your level.</p>
 <p>Google Analytics adds what it collects with every event: a random ID for the app's installation, the phone model and operating system, the app version, your language, and your rough area (country, region and city, worked out from your IP address). It also adds its own automatic events, such as the first open, the start of a session and a store purchase. It is set not to collect the advertising ID. Game stats never contain your name or anything you type, and we don't use them for ads.</p>
+<p>Google also copies the game stats once a day into our own Google BigQuery database, where we count and compare them. They are deleted there after 60 days.</p>
 </div>
 
 <h2 id="purchases">Purchases and our purchase checker</h2>
@@ -164,7 +167,9 @@
 <li>On your phone: until you delete the app. "Start the game over" erases your progress and game settings but keeps your first answers, safe mode and your Plus note.</li>
 <li>Crash reports: Firebase Crashlytics deletes them, with their installation ID, after 90 days.</li>
 <li>Game stats: Google Analytics keeps event data linked to the installation ID for at most 14 months; reports made from it contain no installation ID.</li>
+<li>The copies of game stats and crash reports in our BigQuery database: 60 days.</li>
 <li>Purchase checks: our checker stores nothing.</li>
+<li>Emails you send us: as long as we need them to help you and for our records. We delete them when you ask, unless a law makes us keep them.</li>
 <li>Ad data: Google keeps it for the periods in its own privacy policy.</li>
 </ul>
 </div>
