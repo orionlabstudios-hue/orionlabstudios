@@ -32,13 +32,14 @@
 <main id="main" class="doc"><div class="wrap">
 <div class="kicker">Spell Shore by Orion Lab Studios</div>
 <h1>Delete data</h1>
+<p class="meta">Last updated 26 December 2026</p>
 <p class="lede">Spell Shore has no account. Almost everything it keeps is on your device, and you can erase it at any time.</p>
 
 <h2>On the device</h2>
 <ol class="steps">
 <li>To stop game stats or personalised ads, use Privacy choices in the game's Settings. On iPhone you can also turn tracking off in Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
-<li>To erase your progress, use "Start the game over". It keeps your year of birth, so safe mode stays as it was.</li>
-<li>To erase everything the game saved, including your year of birth, delete Spell Shore from the device.</li>
+<li>To erase your progress and game settings, use "Start the game over": in Settings, open Your progress; it is the last button on that page and needs two taps. It keeps your first answers, so safe mode stays as it was, and your Plus note.</li>
+<li>To erase everything the game saved, delete Spell Shore from the device. A backup of your phone can bring this data back: on Android when you install the game again, on iPhone and iPad when you restore the device from its backup. You can turn backups off or delete them in your phone's settings.</li>
 </ol>
 
 <h2>What is deleted</h2>
@@ -46,9 +47,9 @@
 <div class="table"><table>
 <thead><tr><th>Data</th><th>Where it is</th><th>What happens</th></tr></thead>
 <tbody>
-<tr><td>Progress, island, learning stats, settings, your year of birth, the Plus note</td><td>Your device only</td><td>Erased by deleting the app. "Start the game over" erases progress but keeps your year of birth.</td></tr>
-<tr><td>Game stats (Google Analytics for Firebase), only if you are 16 or older and turned on Share game stats</td><td>Our Firebase project, run by Google for us</td><td>Deleted automatically after at most 14 months. Turning the switch off stops new data.</td></tr>
-<tr><td>Crash reports (Firebase Crashlytics), for every player</td><td>Our Firebase project, run by Google for us</td><td>Deleted automatically after 90 days</td></tr>
+<tr><td>Progress, island, learning stats, settings, your first answers, your crash report choice, safe mode, the Plus note</td><td>Your device (a few numbers from it go with crash reports and shared game stats)</td><td>Erased by deleting the app. "Start the game over" erases progress and game settings but keeps your first answers, your crash report choice, safe mode and the Plus note.</td></tr>
+<tr><td>Game stats (Google Analytics for Firebase), only if you turned them on</td><td>Our Firebase project and our BigQuery database, run by Google for us</td><td>What is tied to your installation is deleted automatically after at most 14 months; totals without it stay. Turning them off stops new data.</td></tr>
+<tr><td>Crash reports (Firebase Crashlytics), never from safe mode</td><td>Our Firebase project and our BigQuery database, run by Google for us</td><td>Deleted automatically after 90 days</td></tr>
 <tr><td>Ad data (Google AdMob)</td><td>Google</td><td>Not held by us. Google handles it under <a href="https://policies.google.com/privacy" rel="noopener">its privacy policy</a>.</td></tr>
 <tr><td>A Spell Shore Plus purchase</td><td>The App Store or Google Play</td><td>Handled by the store. Deleting the app does not cancel a subscription: cancel it in your store's subscription settings.</td></tr>
 <tr><td>A Plus check (which store, the product, the store's purchase ID)</td><td>Our purchase checker, on Cloudflare</td><td>Nothing is stored</td></tr>

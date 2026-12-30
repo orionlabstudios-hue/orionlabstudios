@@ -32,14 +32,16 @@
 <main id="main" class="doc"><div class="wrap">
 <div class="kicker">Chunkle by Orion Lab Studios</div>
 <h1>Delete data</h1>
+<p class="meta">Last updated 26 December 2026</p>
 <p class="lede">Chunkle has no account. Almost everything it keeps is on your device, and you can erase it at any time.</p>
 
 <h2>In the game</h2>
 <ol class="steps">
 <li>Open Settings.</li>
-<li>Tap Reset everything, then Wipe it all. This deletes your levels, stars, streak, best scores, Word Book and settings from the device. It cannot be undone.</li>
+<li>Tap Reset everything, then Wipe it all. This deletes your levels, stars, streak, best scores, Word Book and settings from the device, with the short list the game keeps for the play data, and resets the play data's random ID. It cannot be undone. If you switched Send play and crash data off, it stays off.</li>
 <li>If you added more than one player, the button is Reset this player: it resets only the current player and keeps the other players. To erase everything at once, delete the app.</li>
 </ol>
+<p><b>Stop play and crash data.</b> Open Settings and switch off Send play and crash data. Play data stops at once and its random ID is reset on your device; crash reports stop from the next time you open the app.</p>
 
 <h2>On the device</h2>
 <p>Delete Chunkle from the device. Everything the game saved on it is removed.</p>
@@ -49,10 +51,10 @@
 <div class="table"><table>
 <thead><tr><th>Data</th><th>Where it is</th><th>What happens</th></tr></thead>
 <tbody>
-<tr><td>Progress, stars, scores, Daily history, Word Book, Favorites, hints, settings, player names</td><td>Your device only</td><td>Erased by Reset everything (or by Reset this player, for that player), or by deleting the app</td></tr>
-<tr><td>Chunkle's data in an Android device backup</td><td>Your own Google backup, if backup is on</td><td>Kept and deleted by Google under your Google account's backup settings</td></tr>
-<tr><td>Crash reports (Firebase Crashlytics)</td><td>Our Firebase project, run by Google for us</td><td>Deleted automatically after 90 days</td></tr>
-<tr><td>Play data (Google Analytics for Firebase)</td><td>Our Firebase project, run by Google for us</td><td>Deleted automatically after at most 14 months. Withdrawing consent with Ad privacy choices (where shown) switches it off and resets the analytics data on your device.</td></tr>
+<tr><td>Your saved game: progress, stars, scores, Daily history, Word Book, Favorites, hints, settings, player names</td><td>Your device (some facts about how you play are also sent as play data, see below)</td><td>Erased by Reset everything (or by Reset this player, for that player; the player's name stays), or by deleting the app.</td></tr>
+<tr><td>Chunkle's data in your phone's own backup</td><td>Your own Google or Apple account, if backup is on</td><td>Kept and deleted by Google or Apple under your account's backup settings</td></tr>
+<tr><td>Crash reports (Firebase Crashlytics)</td><td>Our Firebase project and our BigQuery database, run by Google for us</td><td>Deleted automatically after 90 days</td></tr>
+<tr><td>Play data (Google Analytics for Firebase)</td><td>Our Firebase project and our BigQuery database, run by Google for us</td><td>Deleted automatically after at most 14 months. Switching off Send play and crash data in Settings, or withdrawing consent with Ad privacy choices in the EU, the EEA, the UK and Switzerland, stops it and resets its random ID on your device.</td></tr>
 <tr><td>Ad data (Google AdMob)</td><td>Google</td><td>Not held by us. Google handles it under <a href="https://policies.google.com/privacy" rel="noopener">its privacy policy</a>; you can reset or delete your advertising ID in your device's settings.</td></tr>
 <tr><td>Game Center score and achievements (iPhone and iPad)</td><td>Apple</td><td>Managed in your Game Center settings, under Apple's privacy policy</td></tr>
 <tr><td>A Chunkle Plus purchase</td><td>The App Store or Google Play</td><td>Handled by the store. Deleting data does not cancel a subscription: cancel it in your store's subscription settings.</td></tr>
